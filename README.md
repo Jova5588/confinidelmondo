@@ -18,8 +18,8 @@ Ogni cerchio è un paese (con la sua bandiera), ogni linea luminosa un confine v
 
 ## Caratteristiche
 
-- Sito statico, **senza servizi esterni**: librerie, bandiere e dati sono inclusi nel sito.
-- Nessun cookie, nessun tracciamento.
+- Sito statico: librerie, bandiere e dati sono inclusi nel sito. Unico servizio esterno: GoatCounter (statistiche anonime).
+- Nessun cookie, statistiche di visita anonime.
 - Dati su capitali, lingue e valute verificati a novembre 2026 (fonte: Wikipedia).
 
 ## Nota
@@ -29,7 +29,7 @@ di paesi o territori. Le posizioni sono schematiche e non in scala.
 
 Progetto di Giovanni Pigozzo. Testi e codice realizzati con l'assistenza dell'intelligenza artificiale (Claude, Anthropic), rivisti da Giovanni Pigozzo, che ne è responsabile.
 
-Privacy: nessun cookie e nessun tracciamento, vedi https://confinidelmondo.it/privacy/
+Privacy: nessun cookie, statistiche anonime, vedi https://confinidelmondo.it/privacy/
 
 ## Licenza
 
