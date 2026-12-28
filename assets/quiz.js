@@ -8,7 +8,7 @@ function next(){
   if(round>=order.length) return finish();
   cur=order[round]; sel=new Set(); done=false;
   const c=Q[cur], right=new Set(c.b);
-  // distrattori: vicini dei vicini e paesi dello stesso continente
+  // distrattori: vicini dei vicini e Paesi dello stesso continente
   let near=new Set(); c.b.forEach(n=>Q[n].b.forEach(m=>{ if(m!==cur&&!right.has(m)) near.add(m); }));
   let d=shuffle([...near]);
   if(d.length<4) d=d.concat(shuffle(codes.filter(k=>Q[k].c===c.c&&k!==cur&&!right.has(k)&&!near.has(k))));
@@ -18,7 +18,7 @@ function next(){
   el("qscore").textContent=`Punti: ${score}`;
   el("qflag").src=`${P}assets/flags/${cur.toLowerCase()}.svg`; el("qflag").alt=`Bandiera: ${c.n}`;
   el("qname").textContent=c.q;
-  el("qhint").textContent=`Seleziona tutti i paesi confinanti (sono ${c.b.length}).`;
+  el("qhint").textContent=`Seleziona tutti i Paesi confinanti (sono ${c.b.length}).`;
   const box=el("qopts"); box.innerHTML="";
   opts.forEach(k=>{ const b=document.createElement("button"); b.type="button"; b.className="qopt"; b.dataset.k=k;
     b.setAttribute("aria-pressed","false");

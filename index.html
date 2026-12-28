@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confini dei paesi del mondo: mappa interattiva | Confini del mondo</title>
-<meta name="description" content="Mappa interattiva dei confini terrestri di tutti i paesi del mondo: scopri con chi confina ogni Stato, con bandiere, capitali, lingue e valute. Gratis, senza cookie.">
+<title>Confini dei Paesi del mondo: mappa interattiva | Confini del mondo</title>
+<meta name="description" content="Mappa interattiva dei confini terrestri di tutti i Paesi del mondo: scopri con chi confina ogni Stato, con bandiere, capitali, lingue e valute. Gratis, senza cookie.">
 <link rel="canonical" href="https://confinidelmondo.it/">
 <meta name="theme-color" content="#02040b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Confini del mondo">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Confini del mondo — la mappa interattiva dei confini terrestri">
-<meta property="og:description" content="Mappa interattiva dei confini terrestri di tutti i paesi del mondo: scopri con chi confina ogni Stato, con bandiere, capitali, lingue e valute. Gratis, senza cookie.">
+<meta property="og:description" content="Mappa interattiva dei confini terrestri di tutti i Paesi del mondo: scopri con chi confina ogni Stato, con bandiere, capitali, lingue e valute. Gratis, senza cookie.">
 <meta property="og:url" content="https://confinidelmondo.it/">
 <meta property="og:image" content="https://confinidelmondo.it/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La mappa dei confini del mondo: bandiere collegate da linee luminose su sfondo notturno">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Confini del mondo", "url": "https://confinidelmondo.it/", "inLanguage": "it"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Confini del mondo", "url": "https://confinidelmondo.it/", "description": "Mappa interattiva dei confini terrestri di tutti i paesi del mondo: scopri con chi confina ogni Stato, con bandiere, capitali, lingue e valute. Gratis, senza cookie.", "applicationCategory": "EducationalApplication", "operatingSystem": "Qualsiasi (browser web)", "inLanguage": "it", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Confini del mondo", "url": "https://confinidelmondo.it/", "inLanguage": "it"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Confini del mondo", "url": "https://confinidelmondo.it/", "description": "Mappa interattiva dei confini terrestri di tutti i Paesi del mondo: scopri con chi confina ogni Stato, con bandiere, capitali, lingue e valute. Gratis, senza cookie.", "applicationCategory": "EducationalApplication", "operatingSystem": "Qualsiasi (browser web)", "inLanguage": "it", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]</script>
 <script data-goatcounter="https://confinidelmondo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /*! D3 v7.9.0 — https://d3js.org — licenza ISC
@@ -218,7 +218,7 @@ THIS SOFTWARE.
 </head>
 <body>
 <div id="sky"></div><div class="stars" id="s1"></div><div class="stars" id="s2"></div><div class="stars" id="s3"></div>
-<svg id="map" aria-label="Mappa schematica dei paesi del mondo">
+<svg id="map" aria-label="Mappa schematica dei Paesi del mondo">
   <defs>
     <clipPath id="cc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
     <radialGradient id="shine" cx=".35" cy=".3" r=".75">
@@ -236,7 +236,7 @@ THIS SOFTWARE.
   <h1 class="title glass">Confini <b>del mondo</b><small>Mappa interattiva dei confini terrestri: ogni linea luminosa è un confine</small></h1>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input class="glass" id="q" type="search" placeholder="Cerca un paese…" autocomplete="off">
+    <input class="glass" id="q" type="search" placeholder="Cerca un Paese…" autocomplete="off">
     <div class="results glass" id="res"></div>
   </div>
 </div>
@@ -257,7 +257,7 @@ THIS SOFTWARE.
   <a class="wiki" id="pWiki" href="#" target="_blank" rel="noopener">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
     <span>Apri la voce su Wikipedia</span><b>↗</b></a>
-  <a class="more" id="pMore" href="paesi/">Scheda completa del paese →</a>
+  <a class="more" id="pMore" href="paesi/">Scheda completa del Paese →</a>
   <h3 id="pNbH">Confina con</h3>
   <div class="chips" id="pNb"></div>
 </div>
@@ -269,18 +269,18 @@ THIS SOFTWARE.
     <div class="ver">Versione del 23 novembre 2026</div>
 
     <h3>Che cos'è</h3>
-    <p>Una mappa schematica dei <b>confini terrestri</b> tra i paesi del mondo. Ogni cerchio è un paese e la sua grandezza cresce con la superficie (in scala attenuata); ogni linea è un confine via terra. Le posizioni sono indicative e volutamente deformate per rendere leggibili le zone affollate: non è una carta geografica in scala.</p>
-    <p>Sono considerati solo i confini via terra dei territori principali: non compaiono i confini dei territori d'oltremare (per esempio Guyana francese–Brasile) né quelli marittimi. Le linee tratteggiate bianche uniscono paesi di continenti diversi.</p>
+    <p>Una mappa schematica dei <b>confini terrestri</b> tra i Paesi del mondo. Ogni cerchio è un Paese e la sua grandezza cresce con la superficie (in scala attenuata); ogni linea è un confine via terra. Le posizioni sono indicative e volutamente deformate per rendere leggibili le zone affollate: non è una carta geografica in scala.</p>
+    <p>Sono considerati solo i confini via terra dei territori principali: non compaiono i confini dei territori d'oltremare (per esempio Guyana francese–Brasile) né quelli marittimi. Le linee tratteggiate bianche uniscono Paesi di continenti diversi.</p>
 
     <h3>Denominazioni e territori contesi</h3>
-    <p>Le denominazioni, i confini e la presentazione dei dati non implicano alcuna presa di posizione sullo status giuridico di paesi, territori, città o autorità, né sulla delimitazione delle loro frontiere. Kosovo, Palestina, Taiwan e Sahara Occidentale sono rappresentati come entità distinte per completezza: il loro status è oggetto di controversia internazionale.</p>
+    <p>Le denominazioni, i confini e la presentazione dei dati non implicano alcuna presa di posizione sullo status giuridico di Paesi, territori, città o autorità, né sulla delimitazione delle loro frontiere. Kosovo, Palestina, Taiwan e Sahara Occidentale sono rappresentati come entità distinte per completezza: il loro status è oggetto di controversia internazionale.</p>
 
     <h3>Dati</h3>
     <p>Capitali, lingue ufficiali e valute sono stati verificati a novembre 2026 sulle liste di Wikipedia
       (<a href="https://en.wikipedia.org/wiki/List_of_national_capitals" target="_blank" rel="noopener">capitali</a>,
       <a href="https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory" target="_blank" rel="noopener">lingue</a>,
       <a href="https://en.wikipedia.org/wiki/List_of_circulating_currencies" target="_blank" rel="noopener">valute</a>).
-      Sono dati indicativi e possono cambiare: per un uso didattico o ufficiale verificali sulla voce del singolo paese.</p>
+      Sono dati indicativi e possono cambiare: per un uso didattico o ufficiale verificali sulla voce del singolo Paese.</p>
 
     <h3>Privacy</h3>
     <p>La pagina non usa cookie e non fa profilazione. Caratteri, librerie e bandiere sono incorporati nella pagina stessa; l'unico servizio esterno contattato è GoatCounter, che misura le visite in forma anonima e senza cookie. Si esce dalla pagina solo cliccando i link a Wikipedia. Il servizio che ospita la pagina (GitHub Pages) può registrare dati tecnici di accesso, come l'indirizzo IP, secondo la propria informativa. <a href="privacy/">Leggi l'informativa privacy completa</a>.</p>
@@ -334,7 +334,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
 </div>
 
 <nav class="menu glass" id="menu" aria-label="Esplora il sito" hidden>
-  <a href="paesi/"><b>Elenco dei paesi</b><span>Tutti i 198 paesi con capitali e confinanti</span></a>
+  <a href="paesi/"><b>Elenco dei Paesi</b><span>Tutti i 198 Paesi con capitali e confinanti</span></a>
   <a href="temi/paesi-con-piu-confini/"><b>Paesi con più confini</b><span>La classifica completa</span></a>
   <a href="temi/paesi-senza-confini-terrestri/"><b>Paesi senza confini terrestri</b><span>Isole e arcipelaghi</span></a>
   <a href="temi/confini-tra-continenti/"><b>Confini tra continenti</b><span>Dove si incontrano Europa, Asia e Africa</span></a>
@@ -342,12 +342,12 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
   <a href="privacy/"><b>Privacy</b><span>Nessun cookie, statistiche anonime</span></a>
   <button type="button" id="infoBtn"><b>Informazioni</b><span>Autore, crediti e note sui dati</span></button>
 </nav>
-<noscript><p style="position:fixed;inset:auto 12px 12px 12px;z-index:30;background:#0b1328;color:#e3ebf7;padding:12px;border-radius:12px">La mappa interattiva ha bisogno di JavaScript. Puoi consultare l'<a style="color:#8fd0ff" href="paesi/">elenco dei paesi e dei loro confini</a>.</p></noscript>
+<noscript><p style="position:fixed;inset:auto 12px 12px 12px;z-index:30;background:#0b1328;color:#e3ebf7;padding:12px;border-radius:12px">La mappa interattiva ha bisogno di JavaScript. Puoi consultare l'<a style="color:#8fd0ff" href="paesi/">elenco dei Paesi e dei loro confini</a>.</p></noscript>
 
 <div class="legend" id="legend"></div>
 
 <div class="ctrls" id="ctrls">
-  <button id="menuBtn" aria-label="Menu: elenco dei paesi, temi, quiz e informazioni" aria-expanded="false" aria-controls="menu" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="menuBtn" aria-label="Menu: elenco dei Paesi, temi, quiz e informazioni" aria-expanded="false" aria-controls="menu" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button id="zin" aria-label="Zoom avanti">+</button>
   <button id="zout" aria-label="Zoom indietro">−</button>
   <button id="zfit" aria-label="Vista intera" title="Vista intera">
@@ -794,7 +794,7 @@ const INFO = Object.fromEntries(INFO_RAW.trim().split("\n").map(l=>{const [c,cap
 const WIKI = {"US": "Stati Uniti d'America", "CZ": "Repubblica Ceca", "CF": "Repubblica Centrafricana", "CD": "Repubblica Democratica del Congo", "CG": "Repubblica del Congo", "DO": "Repubblica Dominicana", "GE": "Georgia (Stato)", "PS": "Stato di Palestina", "FM": "Stati Federati di Micronesia", "SZ": "Eswatini", "IE": "Irlanda (stato)", "MC": "Principato di Monaco"};
 const wikiURL = n => "https://it.wikipedia.org/wiki/"+encodeURIComponent((WIKI[n.code]||n.name).replace(/ /g,"_"));
 
-// indirizzi delle schede paese (paesi/<slug>/) e dei link diretti alla mappa (#<slug>)
+// indirizzi delle schede Paese (paesi/<slug>/) e dei link diretti alla mappa (#<slug>)
 const SLUG = {"AL":"albania","AD":"andorra","AT":"austria","BY":"bielorussia","BE":"belgio","BA":"bosnia-ed-erzegovina","BG":"bulgaria","HR":"croazia","CY":"cipro","CZ":"cechia","DK":"danimarca","EE":"estonia","FI":"finlandia","FR":"francia","DE":"germania","GR":"grecia","HU":"ungheria","IS":"islanda","IE":"irlanda","IT":"italia","XK":"kosovo","LV":"lettonia","LI":"liechtenstein","LT":"lituania","LU":"lussemburgo","MT":"malta","MD":"moldavia","MC":"principato-di-monaco","ME":"montenegro","NL":"paesi-bassi","MK":"macedonia-del-nord","NO":"norvegia","PL":"polonia","PT":"portogallo","RO":"romania","RU":"russia","SM":"san-marino","RS":"serbia","SK":"slovacchia","SI":"slovenia","ES":"spagna","SE":"svezia","CH":"svizzera","UA":"ucraina","GB":"regno-unito","VA":"citta-del-vaticano","AF":"afghanistan","AM":"armenia","AZ":"azerbaigian","BH":"bahrein","BD":"bangladesh","BT":"bhutan","BN":"brunei","KH":"cambogia","CN":"cina","GE":"georgia","IN":"india","ID":"indonesia","IR":"iran","IQ":"iraq","IL":"israele","JP":"giappone","JO":"giordania","KZ":"kazakistan","KW":"kuwait","KG":"kirghizistan","LA":"laos","LB":"libano","MY":"malaysia","MV":"maldive","MN":"mongolia","MM":"myanmar","NP":"nepal","KP":"corea-del-nord","OM":"oman","PK":"pakistan","PS":"palestina","PH":"filippine","QA":"qatar","SA":"arabia-saudita","SG":"singapore","KR":"corea-del-sud","LK":"sri-lanka","SY":"siria","TW":"taiwan","TJ":"tagikistan","TH":"thailandia","TL":"timor-est","TR":"turchia","TM":"turkmenistan","AE":"emirati-arabi-uniti","UZ":"uzbekistan","VN":"vietnam","YE":"yemen","DZ":"algeria","AO":"angola","BJ":"benin","BW":"botswana","BF":"burkina-faso","BI":"burundi","CV":"capo-verde","CM":"camerun","CF":"repubblica-centrafricana","TD":"ciad","KM":"comore","CG":"repubblica-del-congo","CD":"repubblica-democratica-del-congo","CI":"costa-d-avorio","DJ":"gibuti","EG":"egitto","GQ":"guinea-equatoriale","ER":"eritrea","SZ":"eswatini","ET":"etiopia","GA":"gabon","GM":"gambia","GH":"ghana","GN":"guinea","GW":"guinea-bissau","KE":"kenya","LS":"lesotho","LR":"liberia","LY":"libia","MG":"madagascar","MW":"malawi","ML":"mali","MR":"mauritania","MU":"mauritius","MA":"marocco","MZ":"mozambico","NA":"namibia","NE":"niger","NG":"nigeria","RW":"ruanda","ST":"sao-tome-e-principe","SN":"senegal","SC":"seychelles","SL":"sierra-leone","SO":"somalia","ZA":"sudafrica","SS":"sud-sudan","SD":"sudan","TZ":"tanzania","TG":"togo","TN":"tunisia","UG":"uganda","ZM":"zambia","ZW":"zimbabwe","EH":"sahara-occidentale","CA":"canada","US":"stati-uniti","MX":"messico","GT":"guatemala","BZ":"belize","SV":"el-salvador","HN":"honduras","NI":"nicaragua","CR":"costa-rica","PA":"panama","CU":"cuba","JM":"giamaica","HT":"haiti","DO":"repubblica-dominicana","BS":"bahamas","TT":"trinidad-e-tobago","BB":"barbados","LC":"saint-lucia","VC":"saint-vincent-e-grenadine","GD":"grenada","DM":"dominica","AG":"antigua-e-barbuda","KN":"saint-kitts-e-nevis","CO":"colombia","VE":"venezuela","GY":"guyana","SR":"suriname","EC":"ecuador","PE":"peru","BO":"bolivia","BR":"brasile","PY":"paraguay","UY":"uruguay","AR":"argentina","CL":"cile","AU":"australia","NZ":"nuova-zelanda","PG":"papua-nuova-guinea","FJ":"figi","SB":"isole-salomone","VU":"vanuatu","WS":"samoa","TO":"tonga","KI":"kiribati","TV":"tuvalu","NR":"nauru","MH":"isole-marshall","FM":"micronesia","PW":"palau"};
 const CONT = {EU:"Europa",AS:"Asia",AF:"Africa",NA:"Nord e Centro America",SA:"Sud America",OC:"Oceania"};
 const LINE_COL = {EU:"#7fb3ff",AS:"#ffb65c",AF:"#ff7d55",NA:"#5fe3a6",SA:"#cdec5e",OC:"#c99dff"};
@@ -864,7 +864,7 @@ const eGlow = d3.select("#glow").selectAll("path").data(edges).join("path").attr
 const eCore = d3.select("#edges").selectAll("path").data(edges).join("path").attr("class","edge").attr("d",edgePath).style("stroke",edgeCol)
   .classed("inter",e=>e.a.cont!==e.b.cont);
 const ePulse = d3.select("#pulse").selectAll("path").data(edges).join("path").attr("class","edge-pulse")
-  .attr("d",e=>{ // il flusso parte sempre dal paese selezionato: path disegnato in entrambi i versi al bisogno
+  .attr("d",e=>{ // il flusso parte sempre dal Paese selezionato: path disegnato in entrambi i versi al bisogno
     return edgePath(e);});
 const eSel = d3.selectAll(".edge-glow,.edge,.edge-pulse");
 
@@ -968,7 +968,7 @@ function select(n, fly=true){
   try{ history.replaceState(null,"","#"+SLUG[n.code]); }catch(e){}
   d3.select("#pWiki").attr("href",wikiURL(n)).attr("aria-label",`Voce di Wikipedia su ${n.name}`);
   const nb=[...n.nb].sort((a,b)=>a.name.localeCompare(b.name,"it"));
-  d3.select("#pNbH").text(nb.length?`Confina con ${nb.length} ${nb.length===1?"paese":"paesi"}`:"Nessun confine terrestre");
+  d3.select("#pNbH").text(nb.length?`Confina con ${nb.length} ${nb.length===1?"Paese":"Paesi"}`:"Nessun confine terrestre");
   const chips=d3.select("#pNb").html("");
   if(!nb.length) chips.append("div").attr("class","empty").text("È un'isola (o un insieme di isole) senza confini via terra.");
   chips.selectAll("button").data(nb).join("button").html(d=>flagHTML(d,"mini")+d.name).on("click",(ev,d)=>select(d));

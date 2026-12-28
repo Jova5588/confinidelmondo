@@ -2,18 +2,18 @@
 
 https://confinidelmondo.it
 
-Mappa interattiva e schematica dei **confini terrestri** tra i paesi del mondo.
-Ogni cerchio è un paese (con la sua bandiera), ogni linea luminosa un confine via terra.
+Mappa interattiva e schematica dei **confini terrestri** tra i Paesi del mondo.
+Ogni cerchio è un Paese (con la sua bandiera), ogni linea luminosa un confine via terra.
 
 - Trascina per spostarti, pizzica o usa la rotella per lo zoom
-- Tocca un paese per vedere capitale, lingue ufficiali, valuta, confinanti e il link a Wikipedia
-- Cerca un paese per nome, oppure salta a un continente dalla legenda
+- Tocca un Paese per vedere capitale, lingue ufficiali, valuta, confinanti e il link a Wikipedia
+- Cerca un Paese per nome, oppure salta a un continente dalla legenda
 
 ## Contenuti
 
 - `index.html`: la mappa interattiva
-- `paesi/`: elenco dei paesi e una scheda per ciascuno dei 198 paesi
-- `temi/`: paesi con più confini, paesi senza confini terrestri, confini tra continenti
+- `paesi/`: elenco dei Paesi e una scheda per ciascuno dei 198 Paesi
+- `temi/`: Paesi con più confini, Paesi senza confini terrestri, confini tra continenti
 - `quiz/`: quiz sui confini
 
 ## Caratteristiche
@@ -25,7 +25,7 @@ Ogni cerchio è un paese (con la sua bandiera), ogni linea luminosa un confine v
 ## Nota
 
 Le denominazioni e i confini non implicano alcuna presa di posizione sullo status giuridico
-di paesi o territori. Le posizioni sono schematiche e non in scala.
+di Paesi o territori. Le posizioni sono schematiche e non in scala.
 
 Progetto di Giovanni Pigozzo. Testi e codice realizzati con l'assistenza dell'intelligenza artificiale (Claude, Anthropic), rivisti da Giovanni Pigozzo, che ne è responsabile.
 
