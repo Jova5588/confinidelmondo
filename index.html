@@ -227,6 +227,20 @@ THIS SOFTWARE.
   .menu .social a{display:inline-flex;width:auto;padding:7px 7px;margin-right:4px;border:1px solid rgba(120,170,255,.28);background:rgba(61,155,255,.1);border-radius:999px;font-size:12px;gap:5px}
   .menu .social a::before{width:15px;height:15px}
   .menu{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+  /*icone-menu*/
+.m-paesi{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0'/%3E%3C/svg%3E")}
+.m-storie{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3zM12 7v14'/%3E%3C/svg%3E")}
+.m-trova{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")}
+.m-piu{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 20V5h6v15M3 20v-8h6M15 9h6v11M2 20h20'/%3E%3C/svg%3E")}
+.m-isole{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15c3-6 13-6 16 0M2 19c2.5-2 4-2 6.500 0s4.500 2 7 0 4-2 6.500 0M12 10.500V4M12 4c-2-1.500-4-1-5 1M12 4c2-1.500 4-1 5 1'/%3E%3C/svg%3E")}
+.m-cont{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5.500' cy='12' r='3.500'/%3E%3Ccircle cx='18.500' cy='12' r='3.500'/%3E%3Cpath d='M10.500 12h3'/%3E%3C/svg%3E")}
+.m-quiz{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.3 9.3c.2-3.4 5.6-3.2 5.5.2 0 2.2-2.8 2.2-2.8 4.4M12 17v.3'/%3E%3C/svg%3E")}
+.m-priv{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6zM8.500 12l2.500 2.500 4.500-5'/%3E%3C/svg%3E")}
+.m-info{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.200v.3'/%3E%3C/svg%3E")}
+  .menu .mi{display:grid;grid-template-columns:22px 1fr;column-gap:12px;align-items:center}
+  .menu .mi::before{content:"";grid-row:1/3;width:22px;height:22px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;color:var(--accent-2)}
+  .menu .mi>*{grid-column:2}
+  /*fine-icone*/
 </style>
 </head>
 <body>
@@ -352,15 +366,15 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
 
 <nav class="menu glass" id="menu" aria-label="Esplora il sito" hidden>
   <p class="social"><b>Un confine al giorno, in video</b><a class="i-foto" href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-menu" data-goatcounter-title="Instagram da menu">Instagram</a><a class="i-note" href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-menu" data-goatcounter-title="TikTok da menu">TikTok</a><a class="i-play" href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-menu" data-goatcounter-title="YouTube da menu">YouTube</a></p>
-  <a href="paesi/"><b>Elenco dei Paesi</b><span>Tutti i 198 Paesi con capitali e confinanti</span></a>
-  <a href="storie/"><b>Storie di confine</b><span>I confini più strani, in un minuto</span></a>
-  <a href="temi/quale-paese-confina-con/"><b>Quale Paese confina con…?</b><span>Scegli due o tre Paesi e trova chi li tocca tutti</span></a>
-  <a href="temi/paesi-con-piu-confini/"><b>Paesi con più confini</b><span>La classifica completa</span></a>
-  <a href="temi/paesi-senza-confini-terrestri/"><b>Paesi senza confini terrestri</b><span>Isole e arcipelaghi</span></a>
-  <a href="temi/confini-tra-continenti/"><b>Confini tra continenti</b><span>Dove si incontrano Europa, Asia e Africa</span></a>
-  <a href="quiz/"><b>Quiz sui confini</b><span>Indovina con chi confina</span></a>
-  <a href="privacy/"><b>Privacy</b><span>Nessun cookie, statistiche anonime</span></a>
-  <button type="button" id="infoBtn"><b>Informazioni</b><span>Autore, crediti e note sui dati</span></button>
+  <a class="mi m-paesi" href="paesi/"><b>Elenco dei Paesi</b><span>Tutti i 198 Paesi con capitali e confinanti</span></a>
+  <a class="mi m-storie" href="storie/"><b>Storie di confine</b><span>I confini più strani, in un minuto</span></a>
+  <a class="mi m-trova" href="temi/quale-paese-confina-con/"><b>Quale Paese confina con…?</b><span>Scegli due o tre Paesi, trova chi li tocca</span></a>
+  <a class="mi m-piu" href="temi/paesi-con-piu-confini/"><b>Paesi con più confini</b><span>La classifica completa</span></a>
+  <a class="mi m-isole" href="temi/paesi-senza-confini-terrestri/"><b>Paesi senza confini terrestri</b><span>Isole e arcipelaghi</span></a>
+  <a class="mi m-cont" href="temi/confini-tra-continenti/"><b>Confini tra continenti</b><span>Dove si incontrano Europa, Asia e Africa</span></a>
+  <a class="mi m-quiz" href="quiz/"><b>Quiz sui confini</b><span>Indovina con chi confina</span></a>
+  <a class="mi m-priv" href="privacy/"><b>Privacy</b><span>Nessun cookie, statistiche anonime</span></a>
+  <button class="mi m-info" type="button" id="infoBtn"><b>Informazioni</b><span>Autore, crediti e note sui dati</span></button>
 </nav>
 <noscript><p style="position:fixed;inset:auto 12px 12px 12px;z-index:30;background:#0b1328;color:#e3ebf7;padding:12px;border-radius:12px">La mappa interattiva ha bisogno di JavaScript. Puoi consultare l'<a style="color:#8fd0ff" href="paesi/">elenco dei Paesi e dei loro confini</a>.</p></noscript>
 

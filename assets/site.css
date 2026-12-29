@@ -166,3 +166,15 @@ footer.site .social b{color:var(--ink);font-weight:600}
 .stx .btn{padding:8px 14px}
 [id^="storia-"]{scroll-margin-top:110px}
 @media (max-width:640px){.sfoto{aspect-ratio:2.2/1}.sband img{width:60px;height:60px}.sfiltri{flex-wrap:nowrap;overflow-x:auto;margin:10px -16px;padding:0 16px;scrollbar-width:none}.sfiltri .qopt{white-space:nowrap;flex:none}}
+/*icone-menu*/
+.m-mappa{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18'/%3E%3C/svg%3E")}
+.m-paesi{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0'/%3E%3C/svg%3E")}
+.m-storie{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3zM12 7v14'/%3E%3C/svg%3E")}
+.m-trova{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")}
+.m-piu{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 20V5h6v15M3 20v-8h6M15 9h6v11M2 20h20'/%3E%3C/svg%3E")}
+.m-quiz{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.3 9.3c.2-3.4 5.6-3.2 5.5.2 0 2.2-2.8 2.2-2.8 4.4M12 17v.3'/%3E%3C/svg%3E")}
+nav.main a{display:inline-flex;align-items:center;gap:7px}
+nav.main a::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;color:var(--accent-2)}
+@media (max-width:640px){nav.main a{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;font-size:11.5px;line-height:1.2;padding:6px 1px 5px;border-radius:12px;text-align:center}nav.main a::before{width:21px;height:21px}}
+@media (max-width:345px){nav.main{flex-wrap:nowrap}nav.main a{font-size:10.5px}}
+/*fine-icone*/
