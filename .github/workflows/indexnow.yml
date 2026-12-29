@@ -1,0 +1,23 @@
+# Avvisa Bing e gli altri motori che usano IndexNow delle pagine cambiate.
+# La chiave è pubblica per natura: è il nome del file .txt nella radice del sito.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**/index.html', 'index.html', '.github/indexnow-elenco.txt']
+permissions:
+  contents: read
+jobs:
+  avvisa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Segnala le pagine cambiate
+        env:
+          PRIMA: ${{ github.event.before }}
+          DOPO: ${{ github.sha }}
+          CHIAVE: 4811424f45abfe4145a60a3f1b87b1d3
+        run: bash .github/indexnow.sh
