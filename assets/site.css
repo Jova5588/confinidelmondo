@@ -68,6 +68,7 @@ h2 small{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:6px}
 .cartina{margin:22px 0 16px}
 .cartina img{display:block;width:100%;max-width:820px;height:auto;border-radius:16px;border:1px solid var(--line)}
 .cartina figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.guarda::before{content:"▶";margin-right:8px;font-size:12px}
 .scorri{overflow-x:auto}
 .lungh .num{white-space:nowrap;font-weight:600}
 .lungh td{vertical-align:top}
