@@ -1,13 +1,13 @@
 /* Badge del quiz: disegnato nel browser di chi gioca, nessun dato inviato */
-const TITOLI=[[0,'turista','Turista','#ff8a73','Hai appena fatto la valigia'],[4,'viaggiatore','Viaggiatore','#63c987','Le strade buone le conosci già'],[6,'esploratore','Esploratore','#f0a34a','Ti orienti anche senza mappa'],[8,'cartografo','Cartografo','#b391f5','Le mappe potresti disegnarle tu'],[10,'signore','Senza Confini','#ffc94d','Non ne hai sbagliata una']];
+const TITOLI=[[0,'turista','Turista','#ff8a73','Hai appena fatto la valigia'],[4,'viaggiatore','Viaggiatore','#63c987','Le strade buone le conosci già'],[6,'esploratore','Esploratore','#f0a34a','Ti orienti anche senza mappa'],[8,'cartografo','Cartografo','#b391f5','Le mappe potresti disegnarle tu'],[10,'astronauta','Senza Confini','#ffc94d','Non ne hai sbagliata una']];
 const titolo=p=>TITOLI.filter(t=>p>=t[0]).pop();
 const carica=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=n;i.src=u});
-/* Fuochi d'artificio come i rami della mappa: la scia sale dal basso, i rami si aprono e ricadono, in punta nodi e bandiere */
+/* Fuochi d'artificio come i rami della mappa: le scie partono insieme dal centro in basso, i rami si aprono e ricadono, in punta nodi e bandiere */
 function fuoco(x,bx,by,cx,cy,r,k,n,ban,rnd){
   x.save(); x.lineCap='round';
   const al=x.createRadialGradient(cx,cy,0,cx,cy,r*1.25); al.addColorStop(0,k+'66'); al.addColorStop(1,k+'00'); x.fillStyle=al; x.fillRect(cx-r*1.3,cy-r*1.3,r*2.6,r*2.6);
   // scia
-  const mx=bx+(cx-bx)*.12, my=cy+(by-cy)*.42, sc=x.createLinearGradient(0,by,0,cy); sc.addColorStop(0,k+'00'); sc.addColorStop(.35,k+'55'); sc.addColorStop(1,'#fff4dcff');
+  const mx=bx+(cx-bx)*.93, my=cy+(by-cy)*.62, sc=x.createLinearGradient(0,by,0,cy); sc.addColorStop(0,k+'38'); sc.addColorStop(.28,k+'4a'); sc.addColorStop(.5,k+'aa'); sc.addColorStop(1,'#fff4dcff');
   for(const[w,o]of[[r*.075,.28],[r*.026,1]]){x.globalAlpha=o;x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo(mx,my,cx,cy);x.lineWidth=w;x.strokeStyle=sc;x.stroke()} x.globalAlpha=1;
   for(let i=0;i<16;i++){const t=.3+.66*rnd(),u=1-t,px=u*u*bx+2*u*t*mx+t*t*cx+(rnd()-.5)*r*.16,py=u*u*by+2*u*t*my+t*t*cy;x.beginPath();x.arc(px,py,r*(.008+rnd()*.012),0,7);x.fillStyle='#fff0d2'+['55','99','dd'][i%3];x.fill()}
   // rami
@@ -30,12 +30,12 @@ async function badge(base,punti,livello,formato,figura){
   const g=(a,b,r,k)=>{const q=x.createRadialGradient(a,b,0,a,b,r);q.addColorStop(0,k);q.addColorStop(1,k.slice(0,7)+'00');x.fillStyle=q;x.fillRect(0,0,W,H)};
   x.fillStyle='#050a18';x.fillRect(0,0,W,H); g(120,0,W*.9,'#1f3f7aff'); g(W,H,W*.8,'#4a2060cc');
   let s=7; const rnd=()=>(s=s*16807%2147483647)/2147483647; for(let i=0;i<(st?130:80);i++){x.fillStyle=`rgba(255,255,255,${.12+rnd()*.4})`;x.beginPath();x.arc(rnd()*W,rnd()*H,.8+rnd()*1.6,0,7);x.fill()}
-  const T=(s,y,z,w,k,m=W-120)=>{x.textAlign='center';x.fillStyle=k;let q=z;do{x.font=`${w} ${q}px ${F}`;q-=2}while(x.measureText(s).width>m);x.fillText(s,W/2,y)};
+  const T=(s,y,z,w,k,m=W-120)=>{x.textAlign='center';x.fillStyle=k;let q=z;do{x.font=`${w} ${q}px ${F}`;q-=2}while(x.measureText(s).width>m);if(k!=='#0b1131'){x.save();x.shadowColor='#050a18';x.shadowBlur=14;x.fillText(s,W/2,y);x.fillText(s,W/2,y);x.restore()} x.fillText(s,W/2,y)};
   const Y=st?250:0;
   if(punti===10){
     const ban=await Promise.all('it br jp ke ca fr in za au mx eg se'.split(' ').map(f=>carica(`${base}assets/flags/${f}.svg`).catch(()=>null))).then(l=>l.filter(Boolean)), gi=i=>ban.slice(i).concat(ban.slice(0,i));
-    (st?[[40,1920,205,600,215,'#ffc670',11,0],[1040,1920,880,545,235,'#8fd0ff',11,4],[10,1920,88,1225,120,'#8fd0ff',9,8],[1070,1920,1000,1250,116,'#ffc670',9,2]]
-       :[[52,1080,150,250,165,'#ffc670',11,0],[1028,1080,930,225,175,'#8fd0ff',11,4],[8,1080,76,680,92,'#8fd0ff',9,8],[1072,1080,1006,690,90,'#ffc670',9,2]]).forEach(([a,b,c,d,r,k,n,i])=>fuoco(x,a,b,c,d,r,k,n,gi(i),rnd));
+    (st?[[540,1930,205,600,215,'#ffc670',11,0],[540,1930,905,540,225,'#8fd0ff',11,4],[540,1930,88,1225,120,'#8fd0ff',9,8],[540,1930,1000,1250,116,'#ffc670',9,2]]
+       :[[540,1090,150,250,165,'#ffc670',11,0],[540,1090,962,222,172,'#8fd0ff',11,4],[540,1090,76,680,92,'#8fd0ff',9,8],[540,1090,1006,690,90,'#ffc670',9,2]]).forEach(([a,b,c,d,r,k,n,i])=>fuoco(x,a,b,c,d,r,k,n,gi(i),rnd));
   }
   // marchio
   x.font=`600 32px ${F}`; x.textAlign='left'; try{x.letterSpacing='2px'}catch(_){}
