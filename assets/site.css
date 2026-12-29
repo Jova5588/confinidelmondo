@@ -136,3 +136,4 @@ footer.site .social b{color:var(--ink);font-weight:600}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:640px){ .tw table.rank{font-size:14px} .rank td,.rank th{padding:7px 6px} .rank td a{gap:6px} }
 @media (max-width:345px){ nav.main{flex-wrap:wrap;justify-content:flex-start} }
+@media (max-width:640px){.facts{grid-template-columns:1fr 1fr;gap:8px}.facts div{padding:9px 11px;min-width:0}.facts dt{letter-spacing:.08em}.facts dd{font-size:15px;overflow-wrap:break-word}}
