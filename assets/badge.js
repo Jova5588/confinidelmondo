@@ -2,7 +2,17 @@
 const TITOLI=[[0,'turista','Turista','#ff8a73','Hai appena fatto la valigia'],[4,'viaggiatore','Viaggiatore','#63c987','Le strade buone le conosci già'],[6,'esploratore','Esploratore','#f0a34a','Ti orienti anche senza mappa'],[8,'cartografo','Cartografo','#b391f5','Le mappe potresti disegnarle tu'],[10,'astronauta','Senza Confini','#ffc94d','Non ne hai sbagliata una']];
 const titolo=p=>TITOLI.filter(t=>p>=t[0]).pop();
 const carica=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=n;i.src=u});
-/* Fuochi d'artificio come i rami della mappa: le scie nascono dal centro, dietro Pallino, e si aprono due a sinistra e due a destra, i rami si aprono e ricadono, in punta nodi e bandiere */
+/* La salita: quattro scie affiancate dal bordo in basso fino a dietro Pallino, tenui dove ci sono le scritte */
+function salita(x,cx,basso,alto,z,rnd){
+  x.save(); x.lineCap='round';
+  const al=x.createRadialGradient(cx,basso,0,cx,basso,z*150); al.addColorStop(0,'#ffc67088'); al.addColorStop(1,'#ffc67000'); x.fillStyle=al; x.fillRect(cx-z*150,basso-z*150,z*300,z*150);
+  [[-1.6,'#ffc670'],[-.55,'#8fd0ff'],[.55,'#ffc670'],[1.6,'#8fd0ff']].forEach(([o,k])=>{
+    const g=x.createLinearGradient(0,basso,0,alto); g.addColorStop(0,'#fff4dc'); g.addColorStop(.1,k+'dd'); g.addColorStop(.3,k+'70'); g.addColorStop(1,k+'c0');
+    for(const[w,a]of[[z*8,.2],[z*2.6,1]]){x.globalAlpha=a;x.beginPath();x.moveTo(cx+o*z*3,basso);x.bezierCurveTo(cx+o*z*5,basso-(basso-alto)*.3,cx+o*z*10,basso-(basso-alto)*.65,cx+o*z*26,alto);x.lineWidth=w;x.strokeStyle=g;x.stroke()}});
+  x.globalAlpha=1; for(let i=0;i<46;i++){const t=rnd()**1.7;x.beginPath();x.arc(cx+(rnd()-.5)*z*(26+t*60),basso-(basso-alto)*t,z*(.7+rnd()*1.5),0,7);x.fillStyle=(i%2?'#ffe6b8':'#d5ecff')+(t<.12?'e0':'70');x.fill()}
+  x.restore();
+}
+/* Fuochi d'artificio come i rami della mappa: le scie partono dal basso, salgono al centro dietro Pallino e si aprono due a sinistra e due a destra, i rami si aprono e ricadono, in punta nodi e bandiere */
 function fuoco(x,bx,by,mx,my,cx,cy,r,k,n,tilt,ban,rnd){
   x.save(); x.lineCap='round';
   const al=x.createRadialGradient(cx,cy,0,cx,cy,r*1.25); al.addColorStop(0,k+'66'); al.addColorStop(1,k+'00'); x.fillStyle=al; x.fillRect(cx-r*1.3,cy-r*1.3,r*2.6,r*2.6);
@@ -36,6 +46,7 @@ async function badge(base,punti,livello,formato,figura){
   const cy0=st?770:356;
   if(punti===10){
     const ban=await Promise.all('it br jp ke ca fr in za au mx eg se'.split(' ').map(f=>carica(`${base}assets/flags/${f}.svg`).catch(()=>null))).then(l=>l.filter(Boolean)), gi=i=>ban.slice(i).concat(ban.slice(0,i));
+    salita(x,W/2,H,cy0+(st?300:236)*.8,st?1.35:1,rnd);
     const S=(l)=>l.concat(l.map(([mx,my,cx,cy,r,k,n,t,i])=>[W-mx,my,W-cx,cy,r,k==='#ffc670'?'#8fd0ff':'#ffc670',n,-t,i+4]));
     S(st?[[330,470,168,535,190,'#ffc670',11,-.5,0],[250,830,105,1000,130,'#8fd0ff',9,-.75,8]]
         :[[330,130,158,215,165,'#ffc670',11,-.5,0],[270,360,112,520,118,'#8fd0ff',9,-.75,8]]).forEach(([mx,my,a,b,r,k,n,t,i])=>fuoco(x,W/2,cy0,mx,my,a,b,r,k,n,t,gi(i%12),rnd));
