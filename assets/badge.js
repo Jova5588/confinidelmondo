@@ -2,18 +2,19 @@
 const TITOLI=[[0,'turista','Turista','#ff8a73','Hai appena fatto la valigia'],[4,'viaggiatore','Viaggiatore','#63c987','Le strade buone le conosci già'],[6,'esploratore','Esploratore','#f0a34a','Ti orienti anche senza mappa'],[8,'cartografo','Cartografo','#b391f5','Le mappe potresti disegnarle tu'],[10,'astronauta','Senza Confini','#ffc94d','Non ne hai sbagliata una']];
 const titolo=p=>TITOLI.filter(t=>p>=t[0]).pop();
 const carica=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=n;i.src=u});
-/* Fuochi d'artificio come i rami della mappa: le scie partono insieme dal centro in basso, i rami si aprono e ricadono, in punta nodi e bandiere */
-function fuoco(x,bx,by,cx,cy,r,k,n,ban,rnd){
+/* Fuochi d'artificio come i rami della mappa: le scie nascono dal centro, dietro Pallino, e si aprono due a sinistra e due a destra, i rami si aprono e ricadono, in punta nodi e bandiere */
+function fuoco(x,bx,by,mx,my,cx,cy,r,k,n,tilt,ban,rnd){
   x.save(); x.lineCap='round';
   const al=x.createRadialGradient(cx,cy,0,cx,cy,r*1.25); al.addColorStop(0,k+'66'); al.addColorStop(1,k+'00'); x.fillStyle=al; x.fillRect(cx-r*1.3,cy-r*1.3,r*2.6,r*2.6);
   // scia
-  const mx=bx+(cx-bx)*.93, my=cy+(by-cy)*.62, sc=x.createLinearGradient(0,by,0,cy); sc.addColorStop(0,k+'38'); sc.addColorStop(.28,k+'4a'); sc.addColorStop(.5,k+'aa'); sc.addColorStop(1,'#fff4dcff');
+  const sc=x.createLinearGradient(bx,by,cx,cy); sc.addColorStop(0,k+'00'); sc.addColorStop(.45,k+'aa'); sc.addColorStop(1,'#fff4dcff');
   for(const[w,o]of[[r*.075,.28],[r*.026,1]]){x.globalAlpha=o;x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo(mx,my,cx,cy);x.lineWidth=w;x.strokeStyle=sc;x.stroke()} x.globalAlpha=1;
-  for(let i=0;i<16;i++){const t=.3+.66*rnd(),u=1-t,px=u*u*bx+2*u*t*mx+t*t*cx+(rnd()-.5)*r*.16,py=u*u*by+2*u*t*my+t*t*cy;x.beginPath();x.arc(px,py,r*(.008+rnd()*.012),0,7);x.fillStyle='#fff0d2'+['55','99','dd'][i%3];x.fill()}
+  for(let i=0;i<16;i++){const t=.5+.47*rnd(),u=1-t,px=u*u*bx+2*u*t*mx+t*t*cx+(rnd()-.5)*r*.16,py=u*u*by+2*u*t*my+t*t*cy;x.beginPath();x.arc(px,py,r*(.008+rnd()*.012),0,7);x.fillStyle='#fff0d2'+['55','99','dd'][i%3];x.fill()}
   // rami
   const nodi=[], q=(a,b,m,z,c,d,w)=>{for(const[g,o]of[[w*4.5,k+'33'],[w,'#fff0d2e8']]){x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(m,z,c,d);x.lineWidth=g;x.strokeStyle=o;x.stroke()}};
   for(let i=0;i<n;i++){
-    const u=i/(n-1)*2-1, an=-Math.PI/2+u*1.82+(rnd()-.5)*.08, l=r*(i%2?.86:1.02), ox=Math.cos(an),oy=Math.sin(an), giu=r*(.2+.34*Math.abs(u));
+    const u=i/(n-1)*2-1; if(-u*Math.sign(tilt)>.9) continue; // il ramo piu' interno finirebbe dietro Pallino
+    const an=-Math.PI/2+tilt+u*1.75+(rnd()-.5)*.08, l=r*(i%2?.86:1.02), ox=Math.cos(an),oy=Math.sin(an), giu=r*(.16+.34*Math.abs(ox));
     const mx2=cx+ox*l*.72,my2=cy+oy*l*.95-r*.06, c=cx+ox*l,d=cy+oy*l+giu; q(cx,cy,mx2,my2,c,d,r*.017);
     if(i%2){ const t=.62,v=1-t,fx=v*v*cx+2*v*t*mx2+t*t*c,fy=v*v*cy+2*v*t*my2+t*t*d, e=fx+ox*r*.36,h=fy+oy*r*.3+r*.02; q(fx,fy,fx+ox*r*.2,fy+oy*r*.24-r*.05,e,h,r*.012); nodi.push([fx,fy,0],[e,h,0]) }
     nodi.push([c,d,i%2?0:1]);
@@ -32,10 +33,12 @@ async function badge(base,punti,livello,formato,figura){
   let s=7; const rnd=()=>(s=s*16807%2147483647)/2147483647; for(let i=0;i<(st?130:80);i++){x.fillStyle=`rgba(255,255,255,${.12+rnd()*.4})`;x.beginPath();x.arc(rnd()*W,rnd()*H,.8+rnd()*1.6,0,7);x.fill()}
   const T=(s,y,z,w,k,m=W-120)=>{x.textAlign='center';x.fillStyle=k;let q=z;do{x.font=`${w} ${q}px ${F}`;q-=2}while(x.measureText(s).width>m);if(k!=='#0b1131'){x.save();x.shadowColor='#050a18';x.shadowBlur=14;x.fillText(s,W/2,y);x.fillText(s,W/2,y);x.restore()} x.fillText(s,W/2,y)};
   const Y=st?250:0;
+  const cy0=st?770:356;
   if(punti===10){
     const ban=await Promise.all('it br jp ke ca fr in za au mx eg se'.split(' ').map(f=>carica(`${base}assets/flags/${f}.svg`).catch(()=>null))).then(l=>l.filter(Boolean)), gi=i=>ban.slice(i).concat(ban.slice(0,i));
-    (st?[[540,1930,205,600,215,'#ffc670',11,0],[540,1930,905,540,225,'#8fd0ff',11,4],[540,1930,88,1225,120,'#8fd0ff',9,8],[540,1930,1000,1250,116,'#ffc670',9,2]]
-       :[[540,1090,150,250,165,'#ffc670',11,0],[540,1090,962,222,172,'#8fd0ff',11,4],[540,1090,76,680,92,'#8fd0ff',9,8],[540,1090,1006,690,90,'#ffc670',9,2]]).forEach(([a,b,c,d,r,k,n,i])=>fuoco(x,a,b,c,d,r,k,n,gi(i),rnd));
+    const S=(l)=>l.concat(l.map(([mx,my,cx,cy,r,k,n,t,i])=>[W-mx,my,W-cx,cy,r,k==='#ffc670'?'#8fd0ff':'#ffc670',n,-t,i+4]));
+    S(st?[[330,470,168,535,190,'#ffc670',11,-.5,0],[250,830,105,1000,130,'#8fd0ff',9,-.75,8]]
+        :[[330,130,158,215,165,'#ffc670',11,-.5,0],[270,360,112,520,118,'#8fd0ff',9,-.75,8]]).forEach(([mx,my,a,b,r,k,n,t,i])=>fuoco(x,W/2,cy0,mx,my,a,b,r,k,n,t,gi(i%12),rnd));
   }
   // marchio
   x.font=`600 32px ${F}`; x.textAlign='left'; try{x.letterSpacing='2px'}catch(_){}
