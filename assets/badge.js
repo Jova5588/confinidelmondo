@@ -1,28 +1,32 @@
 /* Badge del quiz: disegnato nel browser di chi gioca, nessun dato inviato */
-const TITOLI=[[0,'turista','Turista','#ff8a73','Hai appena fatto la valigia'],[4,'viaggiatore','Viaggiatore','#63c987','Le strade buone le conosci già'],[6,'esploratore','Esploratore','#f0a34a','Ti orienti anche senza mappa'],[8,'cartografo','Cartografo','#b391f5','Le mappe potresti disegnarle tu'],[10,'signore','Signore dei confini','#ffc94d','Non ne hai sbagliata una']];
+const TITOLI=[[0,'turista','Turista','#ff8a73','Hai appena fatto la valigia'],[4,'viaggiatore','Viaggiatore','#63c987','Le strade buone le conosci già'],[6,'esploratore','Esploratore','#f0a34a','Ti orienti anche senza mappa'],[8,'cartografo','Cartografo','#b391f5','Le mappe potresti disegnarle tu'],[10,'signore','Senza Confini','#ffc94d','Non ne hai sbagliata una']];
 const titolo=p=>TITOLI.filter(t=>p>=t[0]).pop();
 const carica=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=n;i.src=u});
-/* Fuochi d'artificio come i rami della mappa: linee luminose curve, nodi e bandiere in punta */
-function fuoco(x,cx,cy,r,k,n,fase,ban,rnd){
+/* Fuochi d'artificio come i rami della mappa: la scia sale dal basso, i rami si aprono e ricadono, in punta nodi e bandiere */
+function fuoco(x,bx,by,cx,cy,r,k,n,ban,rnd){
   x.save(); x.lineCap='round';
-  const al=x.createRadialGradient(cx,cy,0,cx,cy,r*1.15); al.addColorStop(0,k+'55'); al.addColorStop(1,k+'00'); x.fillStyle=al; x.beginPath(); x.arc(cx,cy,r*1.15,0,7); x.fill();
-  const nodi=[], ramo=(a,b,c,d,w)=>{const mx=(a+c)/2+(d-b)*.13,my=(b+d)/2-(c-a)*.13;
-    for(const[q,o]of[[w*5,'30'],[w,'ff']]){x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(mx,my,c,d);x.lineWidth=q;x.strokeStyle=(o==='ff'?'#fff0d2':k)+(o==='ff'?'e6':o);x.stroke()}};
+  const al=x.createRadialGradient(cx,cy,0,cx,cy,r*1.25); al.addColorStop(0,k+'66'); al.addColorStop(1,k+'00'); x.fillStyle=al; x.fillRect(cx-r*1.3,cy-r*1.3,r*2.6,r*2.6);
+  // scia
+  const mx=bx+(cx-bx)*.12, my=cy+(by-cy)*.42, sc=x.createLinearGradient(0,by,0,cy); sc.addColorStop(0,k+'00'); sc.addColorStop(.35,k+'55'); sc.addColorStop(1,'#fff4dcff');
+  for(const[w,o]of[[r*.075,.28],[r*.026,1]]){x.globalAlpha=o;x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo(mx,my,cx,cy);x.lineWidth=w;x.strokeStyle=sc;x.stroke()} x.globalAlpha=1;
+  for(let i=0;i<16;i++){const t=.3+.66*rnd(),u=1-t,px=u*u*bx+2*u*t*mx+t*t*cx+(rnd()-.5)*r*.16,py=u*u*by+2*u*t*my+t*t*cy;x.beginPath();x.arc(px,py,r*(.008+rnd()*.012),0,7);x.fillStyle='#fff0d2'+['55','99','dd'][i%3];x.fill()}
+  // rami
+  const nodi=[], q=(a,b,m,z,c,d,w)=>{for(const[g,o]of[[w*4.5,k+'33'],[w,'#fff0d2e8']]){x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(m,z,c,d);x.lineWidth=g;x.strokeStyle=o;x.stroke()}};
   for(let i=0;i<n;i++){
-    const an=fase+i*2*Math.PI/n+(rnd()-.5)*.16, l=r*(i%2?.72:.95), c=cx+Math.cos(an)*l, d=cy+Math.sin(an)*l;
-    ramo(cx+Math.cos(an)*r*.1,cy+Math.sin(an)*r*.1,c,d,2.4);
-    if(i%2) for(const f of[-.3,.3]){const e=cx+Math.cos(an+f)*r*1.02,h=cy+Math.sin(an+f)*r*1.02;ramo(c,d,e,h,1.7);nodi.push([e,h,0])}
+    const u=i/(n-1)*2-1, an=-Math.PI/2+u*1.82+(rnd()-.5)*.08, l=r*(i%2?.86:1.02), ox=Math.cos(an),oy=Math.sin(an), giu=r*(.2+.34*Math.abs(u));
+    const mx2=cx+ox*l*.72,my2=cy+oy*l*.95-r*.06, c=cx+ox*l,d=cy+oy*l+giu; q(cx,cy,mx2,my2,c,d,r*.017);
+    if(i%2){ const t=.62,v=1-t,fx=v*v*cx+2*v*t*mx2+t*t*c,fy=v*v*cy+2*v*t*my2+t*t*d, e=fx+ox*r*.36,h=fy+oy*r*.3+r*.02; q(fx,fy,fx+ox*r*.2,fy+oy*r*.24-r*.05,e,h,r*.012); nodi.push([fx,fy,0],[e,h,0]) }
     nodi.push([c,d,i%2?0:1]);
   }
-  let b=0; for(const[a,d,g]of nodi){const im=g&&ban.length?ban[b++%ban.length]:null, z=im?r*.135:r*.034;
+  let b=0; for(const[a,d,g]of nodi){const im=g&&ban.length?ban[b++%ban.length]:null, z=im?r*.13:r*.03;
     x.save();x.shadowColor=k;x.shadowBlur=r*.16;x.beginPath();x.arc(a,d,z,0,7);x.fillStyle=im?'#0c1a3c':'#fff4dc';x.fill();x.restore();
     if(im){x.save();x.beginPath();x.arc(a,d,z,0,7);x.clip();const w=z*3;x.drawImage(im,a-w/2,d-z,w,z*2);x.restore();x.beginPath();x.arc(a,d,z,0,7);x.lineWidth=Math.max(2,z*.13);x.strokeStyle='#ffffffd0';x.stroke()}}
-  x.beginPath();x.arc(cx,cy,r*.05,0,7);x.fillStyle='#fff';x.fill(); x.restore();
+  x.save();x.shadowColor='#fff';x.shadowBlur=r*.2;x.beginPath();x.arc(cx,cy,r*.05,0,7);x.fillStyle='#fff';x.fill();x.restore(); x.restore();
 }
-async function badge(base,punti,livello,formato){
+async function badge(base,punti,livello,formato,figura){
   const st=formato==='storia', W=1080, H=st?1920:1080, c=document.createElement('canvas'); c.width=W; c.height=H;
   const x=c.getContext('2d'), t=titolo(punti), col=t[3], F='"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif';
-  const [pal,logo]=await Promise.all([carica(`${base}assets/pallino/${t[1]}.svg`),carica(`${base}favicon.svg`)]);
+  const [pal,logo]=await Promise.all([carica(`${base}assets/pallino/${figura||t[1]}.svg`),carica(`${base}favicon.svg`)]);
   const g=(a,b,r,k)=>{const q=x.createRadialGradient(a,b,0,a,b,r);q.addColorStop(0,k);q.addColorStop(1,k.slice(0,7)+'00');x.fillStyle=q;x.fillRect(0,0,W,H)};
   x.fillStyle='#050a18';x.fillRect(0,0,W,H); g(120,0,W*.9,'#1f3f7aff'); g(W,H,W*.8,'#4a2060cc');
   let s=7; const rnd=()=>(s=s*16807%2147483647)/2147483647; for(let i=0;i<(st?130:80);i++){x.fillStyle=`rgba(255,255,255,${.12+rnd()*.4})`;x.beginPath();x.arc(rnd()*W,rnd()*H,.8+rnd()*1.6,0,7);x.fill()}
@@ -30,8 +34,8 @@ async function badge(base,punti,livello,formato){
   const Y=st?250:0;
   if(punti===10){
     const ban=await Promise.all('it br jp ke ca fr in za au mx eg se'.split(' ').map(f=>carica(`${base}assets/flags/${f}.svg`).catch(()=>null))).then(l=>l.filter(Boolean)), gi=i=>ban.slice(i).concat(ban.slice(0,i));
-    (st?[[190,560,190,'#ffc670',12,.2,0],[895,500,215,'#8fd0ff',12,.5,4],[160,1010,150,'#8fd0ff',10,0,8],[930,1030,165,'#ffc670',10,.3,2],[540,170,120,'#ff8fb0',10,.1,6],[120,1830,120,'#ffc670',12,.4,5],[960,1835,126,'#8fd0ff',12,0,9]]
-       :[[140,262,150,'#ffc670',12,.2,0],[942,240,158,'#8fd0ff',12,.5,4],[108,972,112,'#8fd0ff',10,.1,8],[976,966,116,'#ffc670',10,.3,2]]).forEach(([a,b,r,k,n,f,i])=>fuoco(x,a,b,r,k,n,f,gi(i),rnd));
+    (st?[[40,1920,205,600,215,'#ffc670',11,0],[1040,1920,880,545,235,'#8fd0ff',11,4],[10,1920,88,1225,120,'#8fd0ff',9,8],[1070,1920,1000,1250,116,'#ffc670',9,2]]
+       :[[52,1080,150,250,165,'#ffc670',11,0],[1028,1080,930,225,175,'#8fd0ff',11,4],[8,1080,76,680,92,'#8fd0ff',9,8],[1072,1080,1006,690,90,'#ffc670',9,2]]).forEach(([a,b,c,d,r,k,n,i])=>fuoco(x,a,b,c,d,r,k,n,gi(i),rnd));
   }
   // marchio
   x.font=`600 32px ${F}`; x.textAlign='left'; try{x.letterSpacing='2px'}catch(_){}
