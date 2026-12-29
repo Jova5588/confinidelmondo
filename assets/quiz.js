@@ -46,7 +46,8 @@ function finish(){
   el("qnum").textContent="Quiz completato"; el("qflag").removeAttribute("src"); el("qflag").alt="";
   el("qname").textContent=`Hai totalizzato ${score} punti su ${order.length}`;
   el("qhint").textContent= score>=9?"Straordinario: conosci i confini del mondo come pochi!": score>=6?"Ottimo lavoro! Ancora un piccolo ripasso e sarai imbattibile.":"Un buon inizio: esplora la mappa e riprova!";
-  el("qopts").innerHTML=""; el("qfeed").textContent="";
+  el("qopts").innerHTML=`<p class="qsocial">Ti piacciono i confini? Ogni giorno ne raccontiamo uno in video: <a href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-quiz" data-goatcounter-title="Instagram da quiz">Instagram</a> · <a href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-quiz" data-goatcounter-title="TikTok da quiz">TikTok</a> · <a href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-quiz" data-goatcounter-title="YouTube da quiz">YouTube</a></p>`; el("qfeed").textContent="";
+  if(window.goatcounter&&goatcounter.bind_events) goatcounter.bind_events();
   el("qcheck").hidden=true; el("qnext").hidden=false; el("qnext").textContent="Ricomincia con nuove domande"; round=-1;
 }
 el("qcheck").onclick=check;

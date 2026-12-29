@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La mappa dei confini del mondo: bandiere collegate da linee luminose su sfondo notturno">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Confini del mondo", "url": "https://confinidelmondo.it/", "inLanguage": "it"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Confini del mondo", "url": "https://confinidelmondo.it/", "description": "Mappa interattiva dei confini terrestri di tutti i Paesi del mondo: scopri con chi confina ogni Stato, con bandiere, capitali, lingue e valute. Gratis, senza cookie.", "applicationCategory": "EducationalApplication", "operatingSystem": "Qualsiasi (browser web)", "inLanguage": "it", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Confini del mondo", "url": "https://confinidelmondo.it/", "inLanguage": "it", "sameAs": ["https://www.instagram.com/confinidelmondo.it/", "https://www.tiktok.com/@confinidelmondo.it", "https://www.youtube.com/@confinidelmondo"]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Confini del mondo", "url": "https://confinidelmondo.it/", "description": "Mappa interattiva dei confini terrestri di tutti i Paesi del mondo: scopri con chi confina ogni Stato, con bandiere, capitali, lingue e valute. Gratis, senza cookie.", "applicationCategory": "EducationalApplication", "operatingSystem": "Qualsiasi (browser web)", "inLanguage": "it", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]</script>
 <script data-goatcounter="https://confinidelmondo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /*! D3 v7.9.0 — https://d3js.org — licenza ISC
@@ -214,6 +214,11 @@ THIS SOFTWARE.
     .legend button,.lneutral{padding:6px 10px;font-size:12px;white-space:nowrap;flex:none}
     .hint{top:142px;font-size:12px}
   }
+  .social{margin:12px 0 0;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+  .social b{display:block;color:var(--ink);font-weight:600}
+  .social a{color:var(--accent-2);display:inline-block;padding:4px 0}
+  .menu .social{margin:0;padding:8px 12px 10px;border-bottom:1px solid var(--glass-line)}
+  .menu .social a{display:inline-block;width:auto;padding:5px 0;border-radius:4px}
 </style>
 </head>
 <body>
@@ -260,17 +265,21 @@ THIS SOFTWARE.
   <a class="more" id="pMore" href="paesi/">Scheda completa del Paese →</a>
   <h3 id="pNbH">Confina con</h3>
   <div class="chips" id="pNb"></div>
+  <p class="social"><b>Un confine al giorno, in video</b><a href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-scheda-mappa" data-goatcounter-title="Instagram da scheda-mappa">Instagram</a> · <a href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-scheda-mappa" data-goatcounter-title="TikTok da scheda-mappa">TikTok</a> · <a href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-scheda-mappa" data-goatcounter-title="YouTube da scheda-mappa">YouTube</a></p>
 </div>
 
 <div class="modal" id="info" role="dialog" aria-modal="true" aria-labelledby="infoT">
   <div class="box glass">
     <button class="x" id="infoClose" aria-label="Chiudi">✕</button>
     <h2 id="infoT">Informazioni</h2>
-    <div class="ver">Versione del 23 novembre 2026</div>
+    <div class="ver">Versione del 29 dicembre 2026</div>
 
     <h3>Che cos'è</h3>
     <p>Una mappa schematica dei <b>confini terrestri</b> tra i Paesi del mondo. Ogni cerchio è un Paese e la sua grandezza cresce con la superficie (in scala attenuata); ogni linea è un confine via terra. Le posizioni sono indicative e volutamente deformate per rendere leggibili le zone affollate: non è una carta geografica in scala.</p>
     <p>Sono considerati solo i confini via terra dei territori principali: non compaiono i confini dei territori d'oltremare (per esempio Guyana francese–Brasile) né quelli marittimi. Le linee tratteggiate bianche uniscono Paesi di continenti diversi.</p>
+
+    <h3>Un confine al giorno, in video</h3>
+    <p>Ogni giorno raccontiamo la storia di un confine in meno di un minuto: <a href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-informazioni" data-goatcounter-title="Instagram da informazioni">Instagram</a> · <a href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-informazioni" data-goatcounter-title="TikTok da informazioni">TikTok</a> · <a href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-informazioni" data-goatcounter-title="YouTube da informazioni">YouTube</a>.</p>
 
     <h3>Denominazioni e territori contesi</h3>
     <p>Le denominazioni, i confini e la presentazione dei dati non implicano alcuna presa di posizione sullo status giuridico di Paesi, territori, città o autorità, né sulla delimitazione delle loro frontiere. Kosovo, Palestina, Taiwan e Sahara Occidentale sono rappresentati come entità distinte per completezza: il loro status è oggetto di controversia internazionale.</p>
@@ -283,7 +292,7 @@ THIS SOFTWARE.
       Sono dati indicativi e possono cambiare: per un uso didattico o ufficiale verificali sulla voce del singolo Paese.</p>
 
     <h3>Privacy</h3>
-    <p>La pagina non usa cookie e non fa profilazione. Caratteri, librerie e bandiere sono incorporati nella pagina stessa; l'unico servizio esterno contattato è GoatCounter, che misura le visite in forma anonima e senza cookie. Si esce dalla pagina solo cliccando i link a Wikipedia. Il servizio che ospita la pagina (GitHub Pages) può registrare dati tecnici di accesso, come l'indirizzo IP, secondo la propria informativa. <a href="privacy/">Leggi l'informativa privacy completa</a>.</p>
+    <p>La pagina non usa cookie e non fa profilazione. Caratteri, librerie e bandiere sono incorporati nella pagina stessa; l'unico servizio esterno contattato è GoatCounter, che misura le visite in forma anonima e senza cookie. Si esce dalla pagina solo cliccando i link esterni, per esempio a Wikipedia o ai nostri profili social: sono link normali, che non caricano nulla finché non li tocchi. Di quelli ai social contiamo i clic, sempre in forma anonima. Il servizio che ospita la pagina (GitHub Pages) può registrare dati tecnici di accesso, come l'indirizzo IP, secondo la propria informativa. <a href="privacy/">Leggi l'informativa privacy completa</a>.</p>
 
     <h3>Autore e uso dell'intelligenza artificiale</h3>
     <p>Testi e codice realizzati con l'assistenza dell'intelligenza artificiale (Claude, Anthropic), rivisti da Giovanni Pigozzo, che ne è responsabile. Segnalazioni e correzioni: <a href="https://github.com/Jova5588/confinidelmondo/issues" target="_blank" rel="noopener">apri una segnalazione su GitHub</a>.</p>
@@ -334,6 +343,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
 </div>
 
 <nav class="menu glass" id="menu" aria-label="Esplora il sito" hidden>
+  <p class="social"><b>Un confine al giorno, in video</b><a href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-menu" data-goatcounter-title="Instagram da menu">Instagram</a> · <a href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-menu" data-goatcounter-title="TikTok da menu">TikTok</a> · <a href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-menu" data-goatcounter-title="YouTube da menu">YouTube</a></p>
   <a href="paesi/"><b>Elenco dei Paesi</b><span>Tutti i 198 Paesi con capitali e confinanti</span></a>
   <a href="temi/paesi-con-piu-confini/"><b>Paesi con più confini</b><span>La classifica completa</span></a>
   <a href="temi/paesi-senza-confini-terrestri/"><b>Paesi senza confini terrestri</b><span>Isole e arcipelaghi</span></a>
