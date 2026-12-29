@@ -2,37 +2,27 @@
 const TITOLI=[[0,'turista','Turista','#ff8a73','Hai appena fatto la valigia'],[4,'viaggiatore','Viaggiatore','#63c987','Le strade buone le conosci già'],[6,'esploratore','Esploratore','#f0a34a','Ti orienti anche senza mappa'],[8,'cartografo','Cartografo','#b391f5','Le mappe potresti disegnarle tu'],[10,'astronauta','Senza Confini','#ffc94d','Non ne hai sbagliata una']];
 const titolo=p=>TITOLI.filter(t=>p>=t[0]).pop();
 const carica=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=n;i.src=u});
-/* La salita: quattro scie affiancate dal bordo in basso fino a dietro Pallino, tenui dove ci sono le scritte */
-function salita(x,cx,basso,alto,z,rnd){
+/* Fuochi d'artificio: scie ad arco dal centro in basso, sottili all'inizio e piu' larghe in cima; esplosione a raggiera, con nodi e bandiere in punta come nella mappa */
+function fuoco(x,P0,P1,P2,r,k,spezza,ban,rnd){
+  const [cx,cy]=P2, B=t=>{const u=1-t;return[u*u*P0[0]+2*u*t*P1[0]+t*t*P2[0],u*u*P0[1]+2*u*t*P1[1]+t*t*P2[1]]};
   x.save(); x.lineCap='round';
-  const al=x.createRadialGradient(cx,basso,0,cx,basso,z*150); al.addColorStop(0,'#ffc67088'); al.addColorStop(1,'#ffc67000'); x.fillStyle=al; x.fillRect(cx-z*150,basso-z*150,z*300,z*150);
-  [[-1.6,'#ffc670'],[-.55,'#8fd0ff'],[.55,'#ffc670'],[1.6,'#8fd0ff']].forEach(([o,k])=>{
-    const g=x.createLinearGradient(0,basso,0,alto); g.addColorStop(0,'#fff4dc'); g.addColorStop(.1,k+'dd'); g.addColorStop(.3,k+'70'); g.addColorStop(1,k+'c0');
-    for(const[w,a]of[[z*8,.2],[z*2.6,1]]){x.globalAlpha=a;x.beginPath();x.moveTo(cx+o*z*3,basso);x.bezierCurveTo(cx+o*z*5,basso-(basso-alto)*.3,cx+o*z*10,basso-(basso-alto)*.65,cx+o*z*26,alto);x.lineWidth=w;x.strokeStyle=g;x.stroke()}});
-  x.globalAlpha=1; for(let i=0;i<46;i++){const t=rnd()**1.7;x.beginPath();x.arc(cx+(rnd()-.5)*z*(26+t*60),basso-(basso-alto)*t,z*(.7+rnd()*1.5),0,7);x.fillStyle=(i%2?'#ffe6b8':'#d5ecff')+(t<.12?'e0':'70');x.fill()}
-  x.restore();
-}
-/* Fuochi d'artificio come i rami della mappa: le scie partono dal basso, salgono al centro dietro Pallino e si aprono due a sinistra e due a destra, i rami si aprono e ricadono, in punta nodi e bandiere */
-function fuoco(x,bx,by,mx,my,cx,cy,r,k,n,tilt,ban,rnd){
-  x.save(); x.lineCap='round';
-  const al=x.createRadialGradient(cx,cy,0,cx,cy,r*1.25); al.addColorStop(0,k+'66'); al.addColorStop(1,k+'00'); x.fillStyle=al; x.fillRect(cx-r*1.3,cy-r*1.3,r*2.6,r*2.6);
-  // scia
-  const sc=x.createLinearGradient(bx,by,cx,cy); sc.addColorStop(0,k+'00'); sc.addColorStop(.45,k+'aa'); sc.addColorStop(1,'#fff4dcff');
-  for(const[w,o]of[[r*.075,.28],[r*.026,1]]){x.globalAlpha=o;x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo(mx,my,cx,cy);x.lineWidth=w;x.strokeStyle=sc;x.stroke()} x.globalAlpha=1;
-  for(let i=0;i<16;i++){const t=.5+.47*rnd(),u=1-t,px=u*u*bx+2*u*t*mx+t*t*cx+(rnd()-.5)*r*.16,py=u*u*by+2*u*t*my+t*t*cy;x.beginPath();x.arc(px,py,r*(.008+rnd()*.012),0,7);x.fillStyle='#fff0d2'+['55','99','dd'][i%3];x.fill()}
-  // rami
-  const nodi=[], q=(a,b,m,z,c,d,w)=>{for(const[g,o]of[[w*4.5,k+'33'],[w,'#fff0d2e8']]){x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(m,z,c,d);x.lineWidth=g;x.strokeStyle=o;x.stroke()}};
-  for(let i=0;i<n;i++){
-    const u=i/(n-1)*2-1; if(-u*Math.sign(tilt)>.9) continue; // il ramo piu' interno finirebbe dietro Pallino
-    const an=-Math.PI/2+tilt+u*1.75+(rnd()-.5)*.08, l=r*(i%2?.86:1.02), ox=Math.cos(an),oy=Math.sin(an), giu=r*(.16+.34*Math.abs(ox));
-    const mx2=cx+ox*l*.72,my2=cy+oy*l*.95-r*.06, c=cx+ox*l,d=cy+oy*l+giu; q(cx,cy,mx2,my2,c,d,r*.017);
-    if(i%2){ const t=.62,v=1-t,fx=v*v*cx+2*v*t*mx2+t*t*c,fy=v*v*cy+2*v*t*my2+t*t*d, e=fx+ox*r*.36,h=fy+oy*r*.3+r*.02; q(fx,fy,fx+ox*r*.2,fy+oy*r*.24-r*.05,e,h,r*.012); nodi.push([fx,fy,0],[e,h,0]) }
-    nodi.push([c,d,i%2?0:1]);
-  }
-  let b=0; for(const[a,d,g]of nodi){const im=g&&ban.length?ban[b++%ban.length]:null, z=im?r*.13:r*.03;
-    x.save();x.shadowColor=k;x.shadowBlur=r*.16;x.beginPath();x.arc(a,d,z,0,7);x.fillStyle=im?'#0c1a3c':'#fff4dc';x.fill();x.restore();
-    if(im){x.save();x.beginPath();x.arc(a,d,z,0,7);x.clip();const w=z*3;x.drawImage(im,a-w/2,d-z,w,z*2);x.restore();x.beginPath();x.arc(a,d,z,0,7);x.lineWidth=Math.max(2,z*.13);x.strokeStyle='#ffffffd0';x.stroke()}}
-  x.save();x.shadowColor='#fff';x.shadowBlur=r*.2;x.beginPath();x.arc(cx,cy,r*.05,0,7);x.fillStyle='#fff';x.fill();x.restore(); x.restore();
+  const al=x.createRadialGradient(cx,cy,0,cx,cy,r*1.3); al.addColorStop(0,k+'66'); al.addColorStop(1,k+'00'); x.fillStyle=al; x.fillRect(cx-r*1.3,cy-r*1.3,r*2.6,r*2.6);
+  // scia: tratti affusolati
+  const tratto=(t0,t1,w0,w1,a0,a1)=>{const N=60,su=[],giu=[];for(let i=0;i<=N;i++){const q=i/N,t=t0+(t1-t0)*q,[a,b]=B(t),[c,d]=B(Math.min(1,t+.004)),[e,f]=B(t-.004),l=Math.hypot(c-e,d-f)||1,w=(w0+(w1-w0)*q)/2,nx=-(d-f)/l*w,ny=(c-e)/l*w;su.push([a+nx,b+ny]);giu.push([a-nx,b-ny])}
+    const e=B(t1),i0=B(t0),h=n=>Math.round(n*255).toString(16).padStart(2,'0'),g=x.createLinearGradient(...i0,...e);g.addColorStop(0,k+h(a0));g.addColorStop(.6,k+h((a0+a1)/2));g.addColorStop(1,'#fff4dc'+h(a1));
+    x.beginPath();su.concat(giu.reverse()).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fillStyle=g;x.shadowColor=k;x.shadowBlur=r*.12;x.fill();x.beginPath();x.arc(...e,w1/2,0,7);x.fillStyle='#fff4dc'+h(a1);x.fill();x.shadowBlur=0};
+  const L=r*.062; if(spezza){tratto(0,.5,L*.1,L*.8,.35,.75);tratto(.57,1,L*.1,L,.7,1)} else tratto(0,1,L*.1,L,.35,1);
+  // raggi affusolati
+  const raggio=(an,a,b,w)=>{const c=Math.cos(an),d=Math.sin(an),g=x.createLinearGradient(cx+c*a,cy+d*a,cx+c*b,cy+d*b);g.addColorStop(0,k+'55');g.addColorStop(.6,k);g.addColorStop(1,'#fff4dc');
+    x.beginPath();x.moveTo(cx+c*a,cy+d*a);x.lineTo(cx+c*b-d*w,cy+d*b+c*w);x.arc(cx+c*b,cy+d*b,w,an+Math.PI/2,an-Math.PI/2,true);x.closePath();x.fillStyle=g;x.shadowColor=k;x.shadowBlur=r*.09;x.fill();x.shadowBlur=0};
+  const n=16, fase=rnd()*.4, punte=[];
+  for(let i=0;i<n;i++){const an=fase+i*2*Math.PI/n, tipo=i%4;
+    if(tipo===0){raggio(an,r*.24,r*.8,r*.017);punte.push([cx+Math.cos(an)*r*.94,cy+Math.sin(an)*r*.94,i/4])}
+    else if(tipo===2){raggio(an,r*.24,r*.62,r*.028);raggio(an,r*.76,r*1.04,r*.028)}
+    else raggio(an,r*.24,r*(.86+rnd()*.1),r*.028)}
+  punte.forEach(([a,d,i])=>{const im=ban[i%ban.length],z=r*.145;x.save();x.shadowColor=k;x.shadowBlur=r*.2;x.beginPath();x.arc(a,d,z,0,7);x.fillStyle='#0c1a3c';x.fill();x.restore();
+    if(im){x.save();x.beginPath();x.arc(a,d,z,0,7);x.clip();x.drawImage(im,a-z*1.5,d-z,z*3,z*2);x.restore()}x.beginPath();x.arc(a,d,z,0,7);x.lineWidth=Math.max(2,z*.13);x.strokeStyle='#ffffffd0';x.stroke()});
+  x.save();x.shadowColor='#fff';x.shadowBlur=r*.2;x.beginPath();x.arc(cx,cy,L*.62,0,7);x.fillStyle='#fff';x.fill();x.restore(); x.restore();
 }
 async function badge(base,punti,livello,formato,figura){
   const st=formato==='storia', W=1080, H=st?1920:1080, c=document.createElement('canvas'); c.width=W; c.height=H;
@@ -43,13 +33,11 @@ async function badge(base,punti,livello,formato,figura){
   let s=7; const rnd=()=>(s=s*16807%2147483647)/2147483647; for(let i=0;i<(st?130:80);i++){x.fillStyle=`rgba(255,255,255,${.12+rnd()*.4})`;x.beginPath();x.arc(rnd()*W,rnd()*H,.8+rnd()*1.6,0,7);x.fill()}
   const T=(s,y,z,w,k,m=W-120)=>{x.textAlign='center';x.fillStyle=k;let q=z;do{x.font=`${w} ${q}px ${F}`;q-=2}while(x.measureText(s).width>m);if(k!=='#0b1131'){x.save();x.shadowColor='#050a18';x.shadowBlur=14;x.fillText(s,W/2,y);x.fillText(s,W/2,y);x.restore()} x.fillText(s,W/2,y)};
   const Y=st?250:0;
-  const cy0=st?770:356;
   if(punti===10){
     const ban=await Promise.all('it br jp ke ca fr in za au mx eg se'.split(' ').map(f=>carica(`${base}assets/flags/${f}.svg`).catch(()=>null))).then(l=>l.filter(Boolean)), gi=i=>ban.slice(i).concat(ban.slice(0,i));
-    salita(x,W/2,H,cy0+(st?300:236)*.8,st?1.35:1,rnd);
-    const S=(l)=>l.concat(l.map(([mx,my,cx,cy,r,k,n,t,i])=>[W-mx,my,W-cx,cy,r,k==='#ffc670'?'#8fd0ff':'#ffc670',n,-t,i+4]));
-    S(st?[[330,470,168,535,190,'#ffc670',11,-.5,0],[250,830,105,1000,130,'#8fd0ff',9,-.75,8]]
-        :[[330,130,158,215,165,'#ffc670',11,-.5,0],[270,360,112,520,118,'#8fd0ff',9,-.75,8]]).forEach(([mx,my,a,b,r,k,n,t,i])=>fuoco(x,W/2,cy0,mx,my,a,b,r,k,n,t,gi(i%12),rnd));
+    const O='#ffc670',A='#8fd0ff';
+    (st?[[[552,1920],[560,560],[190,470],190,O,0,0],[[530,1920],[470,1010],[128,1010],150,A,0,4],[[566,1920],[590,600],[925,392],170,A,1,8],[[548,1920],[620,1060],[958,985],165,O,0,2]]
+       :[[[552,1080],[520,330],[160,205],150,O,0,0],[[528,1080],[440,520],[112,545],112,A,0,4],[[566,1080],[600,340],[925,190],140,A,1,8],[[550,1080],[650,540],[966,520],122,O,0,2]]).forEach(([a,b,c,r,k,z,i])=>fuoco(x,a,b,c,r,k,z,gi(i),rnd));
   }
   // marchio
   x.font=`600 32px ${F}`; x.textAlign='left'; try{x.letterSpacing='2px'}catch(_){}
