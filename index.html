@@ -214,11 +214,18 @@ THIS SOFTWARE.
     .legend button,.lneutral{padding:6px 10px;font-size:12px;white-space:nowrap;flex:none}
     .hint{top:142px;font-size:12px}
   }
-  .social{margin:12px 0 0;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+  .social{margin:14px 0 0;font-size:13.5px;color:var(--ink-soft)}
   .social b{display:block;color:var(--ink);font-weight:600}
-  .social a{color:var(--accent-2);display:inline-block;padding:4px 0}
-  .menu .social{margin:0;padding:8px 12px 10px;border-bottom:1px solid var(--glass-line)}
-  .menu .social a{display:inline-block;width:auto;padding:5px 0;border-radius:4px}
+  .social a{display:inline-flex;align-items:center;gap:7px;margin:7px 6px 0 0;padding:7px 12px;border:1px solid rgba(120,170,255,.28);border-radius:999px;background:rgba(61,155,255,.1);color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap}
+  .social a:hover,.social a:focus-visible{border-color:var(--accent);background:rgba(61,155,255,.24)}
+  .social a::before{content:"";width:17px;height:17px;flex:none;background:var(--accent-2);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+  .social .i-foto{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4 7.4 6.5H4a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-3.4L15 4z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='13' r='3.7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
+  .social .i-note{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 17.5V5.5l11-2v12' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M9 9l11-2' stroke='%23000' stroke-width='2'/%3E%3Cellipse cx='6.3' cy='17.8' rx='3' ry='2.5'/%3E%3Cellipse cx='17.3' cy='15.8' rx='3' ry='2.5'/%3E%3C/svg%3E")}
+  .social .i-play{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M9.8 7.8v8.4l6.8-4.2z'/%3E%3C/svg%3E")}
+  .menu .social{margin:0;padding:8px 10px 12px;border-bottom:1px solid var(--glass-line)}
+  .menu .social a:last-child{margin-right:0}
+  .menu .social a{display:inline-flex;width:auto;padding:7px 7px;margin-right:4px;border:1px solid rgba(120,170,255,.28);background:rgba(61,155,255,.1);border-radius:999px;font-size:12px;gap:5px}
+  .menu .social a::before{width:15px;height:15px}
 </style>
 </head>
 <body>
@@ -265,7 +272,7 @@ THIS SOFTWARE.
   <a class="more" id="pMore" href="paesi/">Scheda completa del Paese →</a>
   <h3 id="pNbH">Confina con</h3>
   <div class="chips" id="pNb"></div>
-  <p class="social"><b>Un confine al giorno, in video</b><a href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-scheda-mappa" data-goatcounter-title="Instagram da scheda-mappa">Instagram</a> · <a href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-scheda-mappa" data-goatcounter-title="TikTok da scheda-mappa">TikTok</a> · <a href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-scheda-mappa" data-goatcounter-title="YouTube da scheda-mappa">YouTube</a></p>
+  <p class="social"><b>Un confine al giorno, in video</b><a class="i-foto" href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-scheda-mappa" data-goatcounter-title="Instagram da scheda-mappa">Instagram</a><a class="i-note" href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-scheda-mappa" data-goatcounter-title="TikTok da scheda-mappa">TikTok</a><a class="i-play" href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-scheda-mappa" data-goatcounter-title="YouTube da scheda-mappa">YouTube</a></p>
 </div>
 
 <div class="modal" id="info" role="dialog" aria-modal="true" aria-labelledby="infoT">
@@ -279,7 +286,7 @@ THIS SOFTWARE.
     <p>Sono considerati solo i confini via terra dei territori principali: non compaiono i confini dei territori d'oltremare (per esempio Guyana francese–Brasile) né quelli marittimi. Le linee tratteggiate bianche uniscono Paesi di continenti diversi.</p>
 
     <h3>Un confine al giorno, in video</h3>
-    <p>Ogni giorno raccontiamo la storia di un confine in meno di un minuto: <a href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-informazioni" data-goatcounter-title="Instagram da informazioni">Instagram</a> · <a href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-informazioni" data-goatcounter-title="TikTok da informazioni">TikTok</a> · <a href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-informazioni" data-goatcounter-title="YouTube da informazioni">YouTube</a>.</p>
+    <p class="social">Ogni giorno raccontiamo la storia di un confine in meno di un minuto.<br><a class="i-foto" href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-informazioni" data-goatcounter-title="Instagram da informazioni">Instagram</a><a class="i-note" href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-informazioni" data-goatcounter-title="TikTok da informazioni">TikTok</a><a class="i-play" href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-informazioni" data-goatcounter-title="YouTube da informazioni">YouTube</a></p>
 
     <h3>Denominazioni e territori contesi</h3>
     <p>Le denominazioni, i confini e la presentazione dei dati non implicano alcuna presa di posizione sullo status giuridico di Paesi, territori, città o autorità, né sulla delimitazione delle loro frontiere. Kosovo, Palestina, Taiwan e Sahara Occidentale sono rappresentati come entità distinte per completezza: il loro status è oggetto di controversia internazionale.</p>
@@ -343,7 +350,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
 </div>
 
 <nav class="menu glass" id="menu" aria-label="Esplora il sito" hidden>
-  <p class="social"><b>Un confine al giorno, in video</b><a href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-menu" data-goatcounter-title="Instagram da menu">Instagram</a> · <a href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-menu" data-goatcounter-title="TikTok da menu">TikTok</a> · <a href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-menu" data-goatcounter-title="YouTube da menu">YouTube</a></p>
+  <p class="social"><b>Un confine al giorno, in video</b><a class="i-foto" href="https://www.instagram.com/confinidelmondo.it/" target="_blank" rel="me noopener" data-goatcounter-click="social-instagram-menu" data-goatcounter-title="Instagram da menu">Instagram</a><a class="i-note" href="https://www.tiktok.com/@confinidelmondo.it" target="_blank" rel="me noopener" data-goatcounter-click="social-tiktok-menu" data-goatcounter-title="TikTok da menu">TikTok</a><a class="i-play" href="https://www.youtube.com/@confinidelmondo" target="_blank" rel="me noopener" data-goatcounter-click="social-youtube-menu" data-goatcounter-title="YouTube da menu">YouTube</a></p>
   <a href="paesi/"><b>Elenco dei Paesi</b><span>Tutti i 198 Paesi con capitali e confinanti</span></a>
   <a href="temi/paesi-con-piu-confini/"><b>Paesi con più confini</b><span>La classifica completa</span></a>
   <a href="temi/paesi-senza-confini-terrestri/"><b>Paesi senza confini terrestri</b><span>Isole e arcipelaghi</span></a>
